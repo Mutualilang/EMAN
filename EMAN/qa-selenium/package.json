@@ -1,0 +1,13 @@
+{
+  "name": "eman-qa-selenium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pengujian otomatis (Selenium WebDriver) untuk website Eman",
+  "scripts": {
+    "test": "node run.js",
+    "test:headless": "node run.js --headless"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.25.0"
+  }
+}

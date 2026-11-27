@@ -1,0 +1,50 @@
+### Klik "Send Request" di atas tiap blok (butuh ekstensi REST Client)
+
+### Cek server
+GET http://localhost:3000/api/health
+
+### Lihat daftar box (publik)
+GET http://localhost:3000/api/boxes
+
+### Login customer (setelah npm run seed)
+# @name login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{ "email": "customer@eman.test", "password": "password123" }
+
+### Pesan box (pakai token dari login di atas)
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{ "box_id": 1, "qty": 1, "pay_method": "qris", "voucher_code": "EMAN5" }
+
+### Pesanan saya
+GET http://localhost:3000/api/orders
+Authorization: Bearer {{login.response.body.token}}
+
+### Login merchant
+# @name mlogin
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{ "email": "merchant@eman.test", "password": "password123" }
+
+### Konfirmasi pickup (isi code 6 digit dari pesanan customer)
+POST http://localhost:3000/api/orders/pickup
+Content-Type: application/json
+Authorization: Bearer {{mlogin.response.body.token}}
+
+{ "code": "123456" }
+
+### Checkout keranjang (customer)
+POST http://localhost:3000/api/checkout
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "items": [{ "box_id": 1, "qty": 1 }], "pay_method": "qris", "voucher_code": "EMAN5" }
+
+### Status pembayaran
+GET http://localhost:3000/api/payments/{{group_id}}
+Authorization: Bearer {{token}}

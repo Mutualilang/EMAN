@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo Eman (PNG transparan)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:32px;font-family:system-ui,sans-serif;background:#F7F4EC;color:#17402F}
+h1{font-size:22px;margin:0 0 6px}p{margin:0 0 20px;color:#445}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.card{border:1px solid rgba(23,64,47,.2);border-radius:14px;padding:16px;background:#fff;width:300px}
+.prev{height:140px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background-image:linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%);
+  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+canvas{max-width:260px;max-height:110px}
+button{margin-top:12px;width:100%;padding:10px;border:0;border-radius:999px;background:#2F6B4F;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.msg{margin-top:18px;font-size:14px}
+</style></head><body>
+<h1>Logo Eman, PNG tanpa background</h1>
+<p>Kotak kotak-kotak abu-abu di bawah menandakan bagian yang transparan. Klik tombol untuk mengunduh.</p>
+<div class="row" id="row"></div>
+<div class="msg" id="msg">Memuat font...</div>
+<script>
+const VARIANTS=[{name:'hijau-tua',label:'Hijau tua (warna di website)',color:'#17402F'},{name:'putih',label:'Putih (untuk latar gelap)',color:'#FFFFFF'},{name:'hijau',label:'Hijau sedang',color:'#2F6B4F'}];
+const FONT='800 400px "Bricolage Grotesque"',TEXT='eman';
+function draw(color){
+  const m=document.createElement('canvas').getContext('2d');m.font=FONT;
+  const t=m.measureText(TEXT),pad=40;
+  const w=Math.ceil(t.actualBoundingBoxLeft+t.actualBoundingBoxRight)+pad*2;
+  const h=Math.ceil(t.actualBoundingBoxAscent+t.actualBoundingBoxDescent)+pad*2;
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.font=FONT;x.fillStyle=color;x.textBaseline='alphabetic';
+  x.fillText(TEXT,pad+t.actualBoundingBoxLeft,pad+t.actualBoundingBoxAscent);
+  return c;
+}
+async function init(){
+  try{await document.fonts.load(FONT,TEXT);await document.fonts.ready;}catch(e){}
+  const ok=document.fonts.check(FONT);
+  document.getElementById('msg').textContent=ok?'Font Bricolage Grotesque berhasil dimuat.':'Font belum termuat (cek koneksi internet), lalu muat ulang halaman.';
+  const row=document.getElementById('row');
+  VARIANTS.forEach(v=>{
+    const c=draw(v.color),card=document.createElement('div');card.className='card';
+    const prev=document.createElement('div');prev.className='prev';
+    if(v.name==='putih')prev.style.backgroundColor='#17402F';
+    prev.appendChild(c);card.appendChild(prev);
+    const b=document.createElement('button');b.textContent='Unduh PNG: '+v.label;
+    b.onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='logo-eman-'+v.name+'.png';a.click();};
+    card.appendChild(b);row.appendChild(card);
+  });
+}
+init();
+</script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eman - Selamatkan makanan enak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main id="app"></main>
+<div id="modal" class="overlay" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<footer class="footer">
+  <div class="mark" aria-hidden="true">EMAN</div>
+  <nav class="flinks" aria-label="Footer">
+    <a href="#/discover">Jelajahi</a>
+    <a href="#/info/syarat">Syarat &amp; Ketentuan</a>
+    <a href="#/info/privasi">Kebijakan Privasi</a>
+    <a href="#/info/kontak">Hubungi kami</a>
+    <a href="#/info/keamanan">Keamanan pangan</a>
+    <button type="button" id="f-merchant">Daftar sebagai merchant</button>
+  </nav>
+  <div class="copy"><span id="fl"><a href="#" data-lang="id">Indonesia</a> &middot; <a href="#" data-lang="en">English</a></span> &nbsp; Copyright &copy; 2026 Eman. Seluruh hak dilindungi.</div>
+</footer>
+<script src="/wrap.js"></script>
+<script src="/i18n.js"></script>
+<script src="/extra.js"></script>
+<script src="/app.js"></script>
+<script>document.querySelectorAll("#fl [data-lang]").forEach(function(a){a.onclick=function(e){e.preventDefault();if(a.dataset.lang!==window.__lang)window.setLang(a.dataset.lang)}})</script>
+</body>
+</html>

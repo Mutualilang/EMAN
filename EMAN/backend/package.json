@@ -1,0 +1,15 @@
+{
+  "name": "eman-backend",
+  "version": "0.1.0",
+  "description": "Backend Eman - marketplace surplus food (blind box)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/dev.js",
+    "seed": "node src/seed.js",
+    "make-admin": "node src/make-admin.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED"
+}
