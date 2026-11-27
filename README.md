@@ -71,6 +71,7 @@ Buka file `.env`, lalu ubah minimal `JWT_SECRET` menjadi teks acak yang panjang.
 npm run seed
 ```
 Perintah ini membuat 3 akun contoh dan 2 listing contoh. Aman dijalankan berulang.
+NOTE: ini cuman run backend, bikin mock data, harus run dev dlu baru bisa dibuka portnya (but you already know that, right?)
 
 **5. Jalankan server**
 ```
