@@ -6,7 +6,7 @@ Repositori: [https://github.com/<username>/<nama-repo>](https://github.com/Mutua
 
 ---
 
-# BAGIAN 1 — MANUAL PROSES INSTALASI
+# BAGIAN 1 MANUAL PROSES INSTALASI
 
 ## 1. Dependencies
 
@@ -144,7 +144,7 @@ Chrome akan terbuka sendiri dan menjalankan 19 test case. Jangan sentuh mouse/ke
 
 ---
 
-# BAGIAN 2 — MANUAL PENGGUNAAN
+# BAGIAN 2 MANUAL PENGGUNAAN
 
 Eman memiliki tiga peran: **Customer** (pembeli), **Merchant** (penjual), dan **Admin**. Bahasa tampilan bisa diganti Indonesia/English lewat tautan di bagian bawah halaman.
 
